@@ -56,6 +56,16 @@ test("@light dialog keyboard navigation reaches the final field and footer actio
 	await page.getByRole("button", { name: "Open long dialog" }).click();
 	const dialog = page.getByRole("dialog", { name: "Long dialog", exact: true });
 	await expect(dialog.getByLabel("Long title", { exact: true })).toBeFocused();
+	// macOS WebKit's default Tab navigation skips buttons. Option-Tab includes
+	// them without changing the user's OS or browser keyboard settings.
+	const tab =
+		browserName === "webkit" && process.platform === "darwin"
+			? "Alt+Tab"
+			: "Tab";
+	await page.keyboard.press(tab);
+	await expect(
+		dialog.getByRole("combobox", { name: "Reminder" }),
+	).toBeFocused();
 	await page.keyboard.press("Tab");
 	await expect(
 		dialog.getByRole("textbox", { name: "Notes", exact: true }),
@@ -64,12 +74,6 @@ test("@light dialog keyboard navigation reaches the final field and footer actio
 	const final = dialog.getByLabel("Final field", { exact: true });
 	await expect(final).toBeFocused();
 	await expect(final).toBeInViewport();
-	// macOS WebKit's default Tab navigation skips buttons. Option-Tab includes
-	// them without changing the user's OS or browser keyboard settings.
-	const tab =
-		browserName === "webkit" && process.platform === "darwin"
-			? "Alt+Tab"
-			: "Tab";
 	for (const name of ["Reset", "Cancel", "Submit"]) {
 		await page.keyboard.press(tab);
 		const button = dialog.getByRole("button", { name, exact: true });

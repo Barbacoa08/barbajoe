@@ -25,6 +25,10 @@
 	--barba-motion-easing-decelerate: cubic-bezier(0.333333, 1, 0.666667, 1);
 	--barba-motion-easing-emphasized: cubic-bezier(0, 0.2, 0.5, 3);
 
+	/* Shared chevron geometry, before rotation. */
+	--_barba-chevron-size: 0.45rem;
+	--_barba-chevron-stroke: 2px;
+
 	/* Semantic color roles */
 	--barba-color-text: light-dark(hsl(12 5% 4%), hsl(0 100% 95%));
 	--barba-color-text-muted: light-dark(hsl(12 5% 28%), hsl(0 0% 76%));
