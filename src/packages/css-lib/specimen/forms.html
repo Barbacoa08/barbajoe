@@ -49,7 +49,7 @@
 <main id="main-content">
 <h1>Forms and input actions</h1>
 <p class="specimen-page-note">Native form controls, visible labels, inline fields, and input actions.</p>
-<nav aria-label="On this page"><ul class="specimen-contents"><li><a href="#forms-heading">Form elements</a></li><li><a href="#inline-forms-heading">Inline forms and input actions</a></li><li><a href="#suggestions-heading">Suggestion panels</a></li><li><a href="#compact-controls">Compact controls in context</a></li></ul></nav>
+<nav aria-label="On this page"><ul class="specimen-contents"><li><a href="#forms-heading">Form elements</a></li><li><a href="#selects">Native selects</a></li><li><a href="#inline-forms-heading">Inline forms and input actions</a></li><li><a href="#suggestions-heading">Suggestion panels</a></li><li><a href="#compact-controls">Compact controls in context</a></li></ul></nav>
 <section class="specimen-section" aria-labelledby="forms-heading">
 					<h2 id="forms-heading">Form elements</h2><p><strong>Accessibility:</strong> Prefer native visible associated labels for ordinary controls, connect hints/errors with <code>aria-describedby</code>, and preserve native validation. The <a href="#compact-controls">compact exception</a> requires persistent visible context for each control. <a href="https://www.w3.org/WAI/tutorials/forms/">WAI forms guidance</a>.</p>
 					<form id="catalog-form" data-specimen-no-submit>
@@ -142,6 +142,25 @@
 						</article>
 					</div>
 				</section>
+<section class="specimen-section" aria-labelledby="selects">
+<h2 id="selects">Native selects</h2>
+<p>Tab through the controls to see the focus ring. Try a long value, open the picker to read it in full, and reset the form.</p>
+<details class="disclosure disclosure--filled" open>
+<summary>Assignment</summary>
+<form data-specimen-no-submit>
+<label>Status<select name="status"><option>Completed</option><option>Missed</option></select></label>
+<label for="assignee">Completed by</label>
+<select id="assignee" name="assignee" size="1">
+<option>Alexandra.Long.Nickname@department.example.org</option><option>Sam</option>
+</select>
+<label>Repeat<select disabled><option>Weekly</option></select></label>
+<label>Priority<select required aria-describedby="priority-note"><option value="">Choose priority</option><option>High</option><option>Low</option></select></label>
+<span id="priority-note">Priority is required. Leave it blank to try native validation.</span>
+<div><button type="reset">Reset</button> <button type="submit">Validate</button></div>
+</form>
+</details>
+<p>Compare the <a href="./dialogs.html#dialog-heading">long dialog</a> and the <a href="./package-theme.html#packaged-select">compiled example</a>.</p>
+</section>
 <section class="specimen-section" aria-labelledby="inline-forms-heading">
 					<h2 id="inline-forms-heading">Inline forms and input actions</h2><p><strong>Accessibility:</strong> Keep this ordinary inline-field pattern’s labels visible, and use one naming source for each X. Prefer a concise <code>aria-label</code> for icon-only actions; valid hidden text remains supported. Synchronize clear visibility and move focus to the input before hiding the control. <a href="https://www.w3.org/WAI/tutorials/forms/labels/">WAI label guidance</a>.</p>
 					<p>Use an <code>inline-field</code> wrapper for a visible standard-size, medium-weight label above an <code>input-row</code>. The input grows; Add wraps to the right when space runs out. An optional <code>input-action</code> groups a text input with its X. Ordinary stacked forms keep their existing appearance.</p>

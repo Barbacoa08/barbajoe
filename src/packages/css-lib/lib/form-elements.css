@@ -27,6 +27,67 @@
 	}
 }
 
+/* Paint both sides of the V on the native control. Keep the platform
+   arrow unless the complete treatment, including RTL placement, works. */
+@media (forced-colors: none) {
+	@supports (appearance: none) and
+		selector(:dir(rtl)) and
+		(color: light-dark(black, white)) and
+		(
+			background:
+				linear-gradient(45deg, transparent, blue) right 1rem center /
+				round(6.5px, 1px) 8px no-repeat
+		) {
+		select:not([multiple]):where(:not([size]), [size="1"], [size="0"]) {
+			/* Project the disclosure's outer edge onto the horizontal axis.
+			   Snap the shared join to a CSS pixel so the two halves meet. */
+			--_barba-select-arm: round(
+				calc(
+					(var(--_barba-chevron-size) + var(--_barba-chevron-stroke)) *
+					0.707107
+				),
+				1px
+			);
+			--_barba-select-inset: var(--barba-space-4);
+			--_barba-select-join: calc(
+				var(--_barba-select-inset) +
+				var(--_barba-select-arm)
+			);
+			--_barba-select-half: calc(var(--_barba-chevron-stroke) / 2);
+			/* A one-pixel fade along each edge smooths the diagonal. */
+			--_barba-select-stripe:
+				transparent calc(50% - var(--_barba-select-half) - 0.5px),
+				var(--barba-color-link) calc(50% - var(--_barba-select-half) + 0.5px),
+				var(--barba-color-link) calc(50% + var(--_barba-select-half) - 0.5px),
+				transparent calc(50% + var(--_barba-select-half) + 0.5px);
+			appearance: none;
+			line-height: 1.25;
+			text-overflow: ellipsis;
+			padding-inline-end: calc(
+				var(--_barba-select-inset) +
+				2 *
+				var(--_barba-select-arm) +
+				var(--barba-space-3)
+			);
+			background-image:
+				linear-gradient(45deg, var(--_barba-select-stripe)),
+				linear-gradient(-45deg, var(--_barba-select-stripe));
+			background-size: var(--_barba-select-arm)
+				calc(var(--_barba-select-arm) + var(--_barba-chevron-stroke));
+			background-repeat: no-repeat;
+			background-position:
+				right var(--_barba-select-join) center,
+				right var(--_barba-select-inset) center;
+
+			&:dir(rtl) {
+				background-position:
+					left var(--_barba-select-inset) center,
+					left var(--_barba-select-join) center;
+			}
+		}
+	}
+}
+
 :is(input, textarea)::placeholder {
 	color: var(--barba-color-text-muted);
 	font-style: italic;

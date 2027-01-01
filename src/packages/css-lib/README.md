@@ -4,7 +4,7 @@ One global stylesheet for personal applications. It gives ordinary semantic HTML
 
 ## Contents
 
-- [Installation](#installation-and-import) · [0.7.0 changes](#070-reusable-motion) · [0.6.0 changes](#060-input-suggestions) · [0.5.0 changes](#050-category-navigation) · [0.4.5 changes](#045-compact-chips) · [0.4.4 changes](#044-filled-disclosure-edge) · [0.4.3 changes](#043-disclosure-animation) · [0.4.1 changes](#041-disclosure-update) · [0.4.0 adoption](#040-compatibility-and-adoption)
+- [Installation](#installation-and-import) · [0.7.1 changes](#071-native-selects) · [0.7.0 changes](#070-reusable-motion) · [0.6.0 changes](#060-input-suggestions) · [0.5.0 changes](#050-category-navigation) · [0.4.5 changes](#045-compact-chips) · [0.4.4 changes](#044-filled-disclosure-edge) · [0.4.3 changes](#043-disclosure-animation) · [0.4.1 changes](#041-disclosure-update) · [0.4.0 adoption](#040-compatibility-and-adoption)
 - [API quick reference](#api-quick-reference) · [Application responsibilities](#what-the-library-owns)
 - [Shell](#application-shell) · [Header navigation](#header-navigation) · [Tables](#data-tables)
 - [Disclosures](#disclosures) · [Accessible names](#accessible-names-and-descriptions) · [Visually hidden text](#visually-hidden-text)
@@ -50,6 +50,27 @@ import "@barbajoe/css-lib/dist/barbajoe.css";
 ```
 
 Both paths resolve to the same global stylesheet. The repository tracks the source in `lib/`; npm receives only the generated `dist/barbajoe.css` bundle, the package metadata, and this README.
+
+## 0.7.1 native selects
+
+Single-choice dropdowns now show a downward chevron in the theme link color. Keep the native `select` and its label. No wrapper, class, image URL, script, or extra focus target is needed. Both label patterns work inside or outside forms and dialogs.
+
+```html
+<label>Status
+  <select name="status"><option>Completed</option><option>Missed</option></select>
+</label>
+<label for="member">Completed by</label>
+<select id="member" name="member">
+  <option>Alexandra.Long.Nickname@department.example.org</option>
+  <option>Sam</option>
+</select>
+```
+
+The [form example](https://lib-staging.barbajoe.tech/forms.html#selects) shows a short value, a long value, a disabled control, and an initially invalid required field. Tab to see the focus ring, choose a value, and try Reset. The [long dialog](https://lib-staging.barbajoe.tech/dialogs.html#dialog-heading) and [packaged example](https://lib-staging.barbajoe.tech/package-theme.html#packaged-select) use the same pattern. Keep error descriptions associated with the field and all options distinguishable even when closed text is truncated. The browser owns selection, cancellation, validation, and the open picker.
+
+The background uses two CSS gradients. At a 16px root the default end inset is 16px, and 42px of end padding keeps the value clear. Set HTML `dir` for right-to-left content. Keep existing field widths and touch targets. Check intrinsic sizing on upgrade, especially where WebKit previously ignored padding or minimum height. If you customize the fill, use `background-color` so the shorthand does not erase the chevron. Review overrides of appearance, end padding, and backgrounds together, and remove duplicate application arrows.
+
+The enhancement covers selects without `multiple` and with omitted `size`, `size="1"`, or `size="0"`. Other size strings retain the platform rendering. Listboxes, date fields, and time fields keep their existing treatment. Forced colors and browsers without the required gradient positioning, rounding, theme, or direction support retain the native arrow.
 
 ## 0.7.0 reusable motion
 
@@ -865,7 +886,7 @@ For live editing, run `pnpm css-lib dev` from the repository root. Parcel's watc
 
 ## Releasing the CSS package
 
-The package is currently at version `0.7.0`. Change the version only when there is an approved reason to release the CSS library. The staged-release workflow is specific to this package and accepts stable `MAJOR.MINOR.PATCH` versions only.
+The package is currently at version `0.7.1`. Change the version only when there is an approved reason to release the CSS library. The staged-release workflow is specific to this package and accepts stable `MAJOR.MINOR.PATCH` versions only.
 
 The npm trusted publisher for `@barbajoe/css-lib` identifies GitHub user `Barbacoa08`, repository `barbajoe`, and workflow `stage-css-release.yml`. The top-level CI workflow remains in that file because npm validates the calling workflow filename; the staging jobs depend on successful validation. It must allow **stage publishing only**, not direct publishing. Keep the npm maintainer account's 2FA enabled and the package's Publishing access set to **Require two-factor authentication and disallow tokens**. The workflow uses OIDC; it needs neither a bypass-2FA npm access token nor an `NPM_AUTH_TOKEN` GitHub secret. Enable GitHub email notifications for issue assignments if you want the staged-release reminder in your inbox.
 

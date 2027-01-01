@@ -9,7 +9,6 @@
 	background-color: var(--barba-color-surface);
 }
 .disclosure > summary {
-	--_barba-disclosure-chevron-size: 0.45rem;
 	--_barba-disclosure-title-line-height: 1.35;
 	/* Center the whole row in spare target height; keep the chevron beside
 	   the first title line when the label wraps or includes a description. */
@@ -35,16 +34,16 @@
    glyph; direction changes its rotation, not which borders are painted. */
 .disclosure > summary::after {
 	content: "";
-	inline-size: var(--_barba-disclosure-chevron-size);
-	block-size: var(--_barba-disclosure-chevron-size);
-	border-right: 2px solid currentColor;
-	border-bottom: 2px solid currentColor;
+	inline-size: var(--_barba-chevron-size);
+	block-size: var(--_barba-chevron-size);
+	border-right: var(--_barba-chevron-stroke) solid currentColor;
+	border-bottom: var(--_barba-chevron-stroke) solid currentColor;
 	margin-inline: 0.25rem;
 	/* Align the border box with the title's first line, not the whole label. */
 	margin-block-start: calc(
 		var(--_barba-disclosure-title-line-height) *
 		0.5em -
-		var(--_barba-disclosure-chevron-size) /
+		var(--_barba-chevron-size) /
 		2 -
 		1px
 	);
@@ -59,7 +58,7 @@
 .disclosure[open] > summary::after {
 	/* The visible V sits below its rotated square's center. Lift its ink by
     size / (2 * sqrt(2)), so it aligns with the title and adjacent actions. */
-	transform: translateY(calc(var(--_barba-disclosure-chevron-size) * -0.353553))
+	transform: translateY(calc(var(--_barba-chevron-size) * -0.353553))
 		rotate(45deg);
 }
 .disclosure--filled > summary {
