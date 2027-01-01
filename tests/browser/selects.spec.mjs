@@ -77,9 +77,9 @@ for (const packaged of [false, true]) {
 	});
 }
 
-test("packaged dropdowns leave listboxes, other controls, and forced colors native", async ({
+test("@light packaged dropdowns leave listboxes, other controls, and forced colors native", async ({
 	page,
-}) => {
+}, testInfo) => {
 	await loadPackage(page);
 	await page.locator("body").evaluate((el) => {
 		el.innerHTML =
@@ -95,8 +95,14 @@ test("packaged dropdowns leave listboxes, other controls, and forced colors nati
 	const single = page.getByRole("combobox");
 	await expect(single).toHaveCSS("appearance", "none");
 	await page.emulateMedia({ forcedColors: "active" });
-	if (await page.evaluate(() => matchMedia("(forced-colors: active)").matches))
-		await native(single);
+	const forced = await page.evaluate(
+		() => matchMedia("(forced-colors: active)").matches,
+	);
+	testInfo.annotations.push({
+		type: "forced-colors",
+		description: forced ? "Active" : "Emulation unavailable",
+	});
+	if (forced) await native(single);
 });
 
 // Read the rendered trailing strip. Computed styles alone cannot catch a
